@@ -1,0 +1,45 @@
+{
+  "summary": "First E2E test of CollegeLens. Backend: 28/30 pytest tests pass (93%). Frontend smoke: Home, /search (40 colleges), /register, /login, /dashboard, /admin, /consultants, booking modal all render correctly with full data-testid coverage. CRITICAL: The EMERGENT_LLM_KEY in backend/.env does NOT permit gpt-5.2 — it only allows Claude models. This breaks /api/chat/advisor (returns 500) and silently breaks consultant booking LLM auto-reply. Everything else (auth, CRUD, colleges, filters, compare same-field / mixed-field / >10 validation, favorites, bookings create/list/messages, admin-gated routes) works correctly.",
+  "backend_issues": {
+    "critical": [
+      {"endpoint": "/api/chat/advisor", "issue": "Returns 500 'Advisor temporarily unavailable: AuthenticationError: OpenAIException - key not allowed to access model. This key can only access models=[claude-sonnet-4-5, claude-haiku-4-5-20251001, ...]. Tried to access gpt-5.2'. Server hardcodes .with_model('openai', 'gpt-5.2') at server.py:466 but the EMERGENT_LLM_KEY is restricted to Claude models.", "priority": "CRITICAL"},
+      {"endpoint": "/api/bookings/messages", "issue": "Same root cause — LLM call at server.py:415 uses gpt-5.2 and fails silently inside try/except, returning {consultant_reply: null}. Auto-reply feature is non-functional.", "priority": "CRITICAL"}
+    ],
+    "minor": []
+  },
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [
+      {"flow": "AI Advisor chatbot (floating widget)", "issue": "Because /api/chat/advisor returns 500, the chatbot will never deliver a reply — surface-level symptom of the backend gpt-5.2 bug", "affected_selectors": ["[data-testid='chatbot-open-btn']", "[data-testid='chatbot-input']", "[data-testid='chatbot-send-btn']"]},
+      {"flow": "Consultant chat auto-reply", "issue": "After user sends message in /consultant-chat/:id, backend stores the user msg but LLM reply is null — thread appears one-sided", "affected_selectors": []}
+    ],
+    "design_issues": []
+  },
+  "test_report_links": [
+    "/app/backend/tests/test_collegelens.py",
+    "/app/test_reports/pytest/pytest_results.xml"
+  ],
+  "action_items": [
+    "FIX (CRITICAL): In /app/backend/server.py lines 415 and 466, change .with_model('openai', 'gpt-5.2') to a model the EMERGENT_LLM_KEY supports, e.g. .with_model('anthropic', 'claude-sonnet-4-5') or claude-haiku-4-5-20251001. The allowed models list was returned in the error: claude-sonnet-4-5, claude-haiku-4-5-20251001, claude-3-5-sonnet-20241022, claude-3-7-sonnet-20250219, claude-sonnet-4-20250514, claude-3-5-haiku-20241022, claude-4-sonnet-20250514, claude-4-opus-20250514, claude-opus-4-5-20251101, claude-opus-4-6, claude-sonnet-4-6, claude-sonnet-4-5-20250929, claude-haiku-4-5, claude-opus-4-20250514. If product insists on GPT-5.2, the Emergent universal key entitlement needs to be upgraded.",
+    "(Optional) Update the home-page copy 'Powered by GPT-5.2' if switching to Claude."
+  ],
+  "critical_code_review_comments": [
+    "server.py:415 and :466 — hardcoded model string ('openai','gpt-5.2'). Move model choice to env var (e.g. LLM_PROVIDER, LLM_MODEL) so switching providers doesn't require code changes.",
+    "server.py:429-431 — booking LLM failure is swallowed and returns 200 with consultant_reply=null. Consider logging-only (already done) but still surfacing a user-friendly placeholder reply so the UI doesn't look broken.",
+    "server.py:548-552 — CORS allow_origins parsed from '*'.split(',') yields ['*'] which works, but combined with allow_credentials=False this is OK. If auth ever moves to cookies, tighten origins.",
+    "server.py:495 — @app.on_event('startup') is deprecated in FastAPI; migrate to lifespan context.",
+    "server.py:522 — admin role re-sync only updates if password changed; if someone manually downgraded the role to 'user', role=admin will only be re-set if password ALSO differs. Safer to always enforce role='admin' on the seeded admin record.",
+    "Frontend: chatbot widget has no visible error message when the advisor API fails — a user just sees nothing. Add error toast / inline error in [data-testid='chatbot-messages'].",
+    "No rate limiting or brute-force lockout on /api/auth/login (playbook mentions 5-fail lockout expected). Not implemented."
+  ],
+  "updated_files": [
+    "/app/backend/tests/test_collegelens.py (new)"
+  ],
+  "success_rate": {"backend": "93% (28/30)", "frontend": "~85% smoke (chatbot + consultant auto-reply blocked by backend LLM bug)"},
+  "test_credentials": "Admin: admin@collegelens.in / Admin@123 (verified working). Student: created ad-hoc TEST_* users via /api/auth/register with password Student@123.",
+  "seed_data_creation": "Created TEST_ prefixed users and 1 TEST_College_Alpha (deleted in CRUD cycle). No leftover test data expected beyond TEST_* user accounts.",
+  "retest_needed": true,
+  "main_agent_can_self_test": true,
+  "context_for_next_testing_agent": "After main agent switches LLM model from gpt-5.2 to a Claude model (e.g. claude-sonnet-4-5), re-run `pytest /app/backend/tests/test_collegelens.py::TestAdvisor -v` — should pass. Then smoke-test chatbot widget on home page and send a message in /consultant-chat/:id to verify auto-reply appears. All other 28 tests already pass and remaining UI flows (register, login, admin CRUD, search filters, compare, favorites, booking modal with <select> for topic/slot) are working.",
+  "rca of the issue": "ROOT CAUSE: server.py hardcodes `.with_model('openai','gpt-5.2')` at two call sites (line 415 booking auto-reply, line 466 advisor chat). The EMERGENT_LLM_KEY provisioned in backend/.env is scoped only to Anthropic Claude models. LiteLLM therefore rejects every call with AuthenticationError. REPRODUCTION: curl -X POST $REACT_APP_BACKEND_URL/api/chat/advisor -H 'Content-Type: application/json' -d '{\"message\":\"hi\"}' returns 500 with the exact model-not-allowed error listing the permitted Claude models. MITIGATION: Either (a) change both .with_model calls to ('anthropic','claude-sonnet-4-5') — fastest fix, or (b) request Emergent to widen the universal key entitlement to include gpt-5.2. Recommend (a) and pushing the model name to an env var LLM_MODEL so it's configurable without code changes."
+}
