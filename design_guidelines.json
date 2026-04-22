@@ -1,0 +1,142 @@
+{
+  "theme": {
+    "archetype": "3 (Pastel & Soft) with Neo-Brutalist Twist",
+    "mode": "Light",
+    "rationale": "For an education platform targeting 15-21 year olds (Gen Z), a sterile corporate look (Archetype 4) induces anxiety, while a dark 'tech' look (Archetype 7) feels untrustworthy for career choices. The Pastel + Neo-Brutalist approach balances approachability (soft colors) with clear, structured functionality (hard borders, high contrast) necessary for data-heavy tasks like college comparisons."
+  },
+  "typography": {
+    "fonts": {
+      "heading": "Cabinet Grotesk, sans-serif",
+      "body": "Figtree, sans-serif",
+      "mono": "JetBrains Mono, monospace"
+    },
+    "scale": {
+      "h1": "text-5xl sm:text-6xl tracking-tight font-black",
+      "h2": "text-3xl sm:text-4xl tracking-tight font-bold",
+      "h3": "text-xl sm:text-2xl font-bold",
+      "body": "text-base font-medium leading-relaxed",
+      "small": "text-sm font-medium",
+      "overline": "text-xs font-bold uppercase tracking-[0.15em]"
+    },
+    "rules": [
+      "Headings must use tight letter spacing (tracking-tight) to feel modern and compact.",
+      "Never use Inter or generic sans for headings.",
+      "Use JetBrains Mono for data points like rankings, cutoff percentages, or fees to give an analytical, trustworthy feel."
+    ]
+  },
+  "colors": {
+    "backgrounds": {
+      "base": "#F8FAFC", 
+      "surface": "#FFFFFF",
+      "pastel_yellow": "#FEF08A",
+      "pastel_mint": "#A7F3D0",
+      "pastel_lavender": "#DDD6FE",
+      "pastel_pink": "#FECDD3"
+    },
+    "text": {
+      "primary": "#0F172A",
+      "secondary": "#334155",
+      "muted": "#64748B",
+      "inverse": "#FFFFFF"
+    },
+    "borders": {
+      "hard": "#0F172A",
+      "soft": "#CBD5E1"
+    },
+    "action": {
+      "primary": "#0F172A", 
+      "primary_hover": "#334155",
+      "accent": "#F97316" 
+    }
+  },
+  "layout_and_spacing": {
+    "grid_system": "The 'Tetris' Grid (Bento style) for Marketing/Home, and 'Control Room' grid for Search & Compare views.",
+    "spacing_scale": "Generous spacing. Use p-8 or p-12 for major sections.",
+    "container_rules": "All bordered containers MUST have internal padding of at least p-6 to avoid text collision.",
+    "border_radius": "rounded-xl for main containers, rounded-full for pills/tags.",
+    "shadows": {
+      "neo_brutalist": "shadow-[4px_4px_0px_#0F172A]",
+      "neo_brutalist_hover": "shadow-[6px_6px_0px_#0F172A] -translate-y-1 transition-all duration-200"
+    }
+  },
+  "component_guidelines": {
+    "buttons": {
+      "primary": "bg-slate-900 text-white font-bold py-3 px-6 rounded-xl border-2 border-slate-900 hover:bg-slate-800 transition-all",
+      "secondary": "bg-pastel_yellow text-slate-900 font-bold py-3 px-6 rounded-xl border-2 border-slate-900 shadow-[4px_4px_0px_#0F172A] hover:shadow-[6px_6px_0px_#0F172A] hover:-translate-y-1 transition-all"
+    },
+    "cards_college": {
+      "structure": "bg-white border-2 border-slate-900 rounded-2xl p-0 overflow-hidden shadow-[4px_4px_0px_#0F172A] hover:shadow-[8px_8px_0px_#0F172A] transition-all flex flex-col",
+      "image_container": "h-48 w-full border-b-2 border-slate-900 relative",
+      "content_container": "p-5 flex flex-col gap-3",
+      "tags": "bg-pastel_mint border-2 border-slate-900 px-3 py-1 rounded-full text-xs font-bold uppercase"
+    },
+    "search_bar": {
+      "style": "Massive, highly visible. bg-white border-4 border-slate-900 rounded-full py-4 px-6 text-xl shadow-[6px_6px_0px_#0F172A] w-full max-w-3xl mx-auto focus:outline-none focus:ring-4 focus:ring-pastel_lavender"
+    },
+    "compare_table": {
+      "style": "border-collapse w-full. Th/Td must have border-2 border-slate-900 p-4 text-left. Use pastel backgrounds for alternating rows or highlighted metrics (like best placement rate)."
+    },
+    "chatbot_widget": {
+      "position": "fixed bottom-6 right-6 z-50",
+      "button": "bg-pastel_lavender border-2 border-slate-900 rounded-full p-4 shadow-[4px_4px_0px_#0F172A] hover:shadow-[6px_6px_0px_#0F172A] hover:-translate-y-1 transition-all"
+    },
+    "consultant_card": {
+      "structure": "bg-white border-2 border-slate-900 rounded-2xl p-5 shadow-[4px_4px_0px_#0F172A]",
+      "avatar": "w-20 h-20 rounded-full border-2 border-slate-900 object-cover"
+    }
+  },
+  "motion_and_interaction": {
+    "hover_states": "All interactive elements must have the Neo-Brutalist shadow shift (shadow expands, element moves up by 2-4px).",
+    "transitions": "Use 'transition-all duration-200 ease-out'.",
+    "page_load": "Staggered fade-in and slide-up for college cards."
+  },
+  "media": {
+    "image_urls": [
+      {
+        "category": "hero_background",
+        "url": "https://images.unsplash.com/photo-1774994134663-a21f73851f65?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA3MDR8MHwxfHNlYXJjaHwxfHxhYnN0cmFjdCUyMHBhc3RlbCUyMGJhY2tncm91bmR8ZW58MHx8fHwxNzc2ODQ4MTc3fDA&ixlib=rb-4.1.0&q=85",
+        "description": "Abstract pastel-colored curved lines pattern for hero section background."
+      },
+      {
+        "category": "hero_students",
+        "url": "https://images.pexels.com/photos/7616700/pexels-photo-7616700.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+        "description": "Diverse college students studying outdoors. To be used in hero bento grid."
+      },
+      {
+        "category": "college_campus_1",
+        "url": "https://images.pexels.com/photos/12091126/pexels-photo-12091126.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+        "description": "Aerial view of modern university campus."
+      },
+      {
+        "category": "college_campus_2",
+        "url": "https://images.pexels.com/photos/35427325/pexels-photo-35427325.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+        "description": "Modern architectural view of university."
+      },
+      {
+        "category": "consultant_avatar_1",
+        "url": "https://images.unsplash.com/photo-1749700332258-775b1b6b9cd5?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzNzl8MHwxfHNlYXJjaHwxfHxpbmRpYW4lMjBwcm9mZXNzaW9uYWwlMjBwb3J0cmFpdCUyMHNtaWxpbmd8ZW58MHx8fHwxNzc2ODQ4MTc3fDA&ixlib=rb-4.1.0&q=85",
+        "description": "Smiling indian professional woman with glasses."
+      },
+      {
+        "category": "consultant_avatar_2",
+        "url": "https://images.pexels.com/photos/7580940/pexels-photo-7580940.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+        "description": "Smiling indian professional man with crossed arms."
+      }
+    ]
+  },
+  "icons_and_assets": {
+    "library": "lucide-react",
+    "styling": "strokeWidth={2.5}, size={24}, color='#0F172A'",
+    "instructions": "Icons should feel bold and punchy to match the Neo-Brutalist aesthetic."
+  },
+  "instructions_to_main_agent": [
+    "Strictly adhere to the color palette. Do not invent new gradients or muddy shadows. Shadows MUST be solid hex colors (#0F172A) with 0 blur.",
+    "Ensure all cards and inputs have a border-2 border-slate-900 to define their edges sharply.",
+    "Use Lucide-react for all icons.",
+    "Implement Cabinet Grotesk for all H1/H2 headings and Figtree for body text. Add the font links to your global CSS or index.html.",
+    "All interactive elements must have the data-testid attribute for testing.",
+    "For the College Compare table, use a horizontally scrollable container but keep the first column (metrics like Fees, Placements) sticky.",
+    "The AI Chatbot widget should float on the bottom right and use the pastel_lavender background.",
+    "Do not use generic Shadcn cards out of the box. You MUST customize them with the neo-brutalist borders and shadows defined in component_guidelines."
+  ]
+}
