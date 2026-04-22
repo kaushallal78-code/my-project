@@ -101,7 +101,7 @@ export default function Home() {
         <div className="mt-10 grid md:grid-cols-3 gap-6">
           {[
             { icon: <Search size={22} strokeWidth={2.5} />, bg: "bg-[#DDD6FE]", title: "Smart search", body: "Filter by city, budget, entrance exams, placement — find MCA colleges that actually match your profile." },
-            { icon: <Sparkles size={22} strokeWidth={2.5} />, bg: "bg-[#FEF08A]", title: "AI advisor", body: "Get Safe / Target / Ambitious picks instantly. Powered by GPT-5.2, grounded in our college catalog." },
+            { icon: <Sparkles size={22} strokeWidth={2.5} />, bg: "bg-[#FEF08A]", title: "AI advisor", body: "Get Safe / Target / Ambitious picks instantly. Powered by Claude Sonnet 4.5, grounded in our college catalog." },
             { icon: <Users size={22} strokeWidth={2.5} />, bg: "bg-[#A7F3D0]", title: "Human mentors", body: "After 10th or stuck on streams? Book a real counsellor and chat through your career roadmap." },
           ].map((f, i) => (
             <div key={i} className="brutal brutal-hover rounded-2xl p-6 bg-white">

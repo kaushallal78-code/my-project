@@ -35,6 +35,8 @@ api = APIRouter(prefix="/api")
 JWT_ALGO = "HS256"
 JWT_SECRET = os.environ["JWT_SECRET"]
 EMERGENT_LLM_KEY = os.environ.get("EMERGENT_LLM_KEY", "")
+LLM_PROVIDER = os.environ.get("LLM_PROVIDER", "anthropic")
+LLM_MODEL = os.environ.get("LLM_MODEL", "claude-sonnet-4-5-20250929")
 
 
 # ---------- Helpers ----------
@@ -412,7 +414,7 @@ async def send_booking_message(body: MessageIn, user: dict = Depends(get_current
             "degree colleges based on budget and location (Indian context), postgraduate options, and job prospects. "
             "Be concise (<=150 words), actionable, and empathetic."
         )
-        chat = LlmChat(api_key=EMERGENT_LLM_KEY, session_id=f"booking-{body.booking_id}", system_message=system).with_model("openai", "gpt-5.2")
+        chat = LlmChat(api_key=EMERGENT_LLM_KEY, session_id=f"booking-{body.booking_id}", system_message=system).with_model(LLM_PROVIDER, LLM_MODEL)
         # Provide brief context of user's booking topic + notes
         reply = await chat.send_message(UserMessage(text=f"Student booking topic: {booking['topic']}. Student notes: {booking.get('notes','')}. Latest message from student: {body.text}"))
         reply_msg = {
@@ -463,7 +465,7 @@ async def chat_advisor(body: ChatIn, request: Request):
         f"CATALOG:\n{catalog}"
     )
 
-    chat = LlmChat(api_key=EMERGENT_LLM_KEY, session_id=session_id, system_message=system).with_model("openai", "gpt-5.2")
+    chat = LlmChat(api_key=EMERGENT_LLM_KEY, session_id=session_id, system_message=system).with_model(LLM_PROVIDER, LLM_MODEL)
     try:
         reply = await chat.send_message(UserMessage(text=body.message))
     except Exception as e:

@@ -47,7 +47,7 @@ export default function ChatbotWidget() {
               <Sparkles size={18} strokeWidth={2.5} />
               <div>
                 <div className="font-black text-sm tracking-tight">CollegeLens Advisor</div>
-                <div className="text-xs text-slate-700">AI-powered • GPT-5.2</div>
+                <div className="text-xs text-slate-700">AI-powered • Claude Sonnet 4.5</div>
               </div>
             </div>
             <button onClick={() => setOpen(false)} className="p-1 rounded hover:bg-white/60" data-testid="chatbot-close-btn">
